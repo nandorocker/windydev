@@ -1,0 +1,11 @@
+[Unit]
+Description=Publish discovered loopback dev servers on the tailnet
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/windydev/scan.py
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

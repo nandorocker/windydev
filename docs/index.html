@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Private, automatic dev previews for a headless Linux machine. Find every project and branch in one Development view.">
+  <meta name="theme-color" content="#f5f6ef">
+  <link rel="canonical" href="https://windydev.nan.do/">
+  <link rel="icon" href="wind.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <title>Windy Dev — Every preview, one place</title>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./"><img src="wind.svg" alt="" width="34" height="34">Windy Dev</a>
+    <nav aria-label="Main"><a href="#install">Install</a><a href="https://github.com/nandorocker/windydev">GitHub</a></nav>
+  </header>
+  <main>
+    <div class="hero wrap">
+      <div class="intro">
+        <h1>Every preview,<br>one place.</h1>
+        <p>Your agents start dev servers on a remote Linux box. Windy Dev finds them, gives them private Tailscale links, and keeps the project and branch together in one dashboard.</p>
+        <div class="actions"><a class="button" href="#install">Get started</a><a class="secondary" href="https://github.com/nandorocker/windydev">Read the source</a></div>
+      </div>
+      <figure class="sample" aria-labelledby="sample-label">
+        <div class="commands" aria-hidden="true"><code>pnpm dev</code><code>bun dev</code><code>npm run dev</code></div>
+        <div class="paths" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="panel">
+          <div class="panel-head"><strong>Development</strong><span>3 running</span></div>
+          <div class="app"><i></i><div><b>orbit-notes</b><small>main</small></div><code>:5173</code></div>
+          <div class="app"><i></i><div><b>field-guide</b><small>main</small></div><code>:3000</code></div>
+          <div class="app"><i></i><div><b>orbit-notes</b><small>feature/quick-capture</small></div><code>:5174</code></div>
+        </div>
+        <figcaption id="sample-label">An example Development list with two projects and a worktree.</figcaption>
+      </figure>
+    </div>
+    <section class="work wrap" aria-label="How it works">
+      <div><h2>Start your app as usual.</h2><p>Use your framework’s normal dev command on the Linux host and bind to loopback. The scanner finds supported servers as they come up.</p></div>
+      <div><h2>Open it from your laptop.</h2><p>Pick the project and branch from Development. Each link uses Tailscale Serve and follows your tailnet’s access rules.</p></div>
+    </section>
+    <section class="install wrap" id="install" aria-labelledby="install-title">
+      <div><h2 id="install-title">Get it running</h2><p>For Linux hosts with user systemd and Tailscale. The quick start covers setup, private access, and serving your first preview.</p><a href="https://github.com/nandorocker/windydev#quick-start">Read the quick start</a></div>
+      <pre><code>git clone https://github.com/nandorocker/windydev.git
+cd windydev
+./install.sh</code></pre>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://nan.do">Made by Nando Rossi</a><a href="https://github.com/nandorocker/windydev/blob/main/LICENSE">MIT license</a></footer>
+</body>
+</html>

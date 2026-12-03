@@ -1,0 +1,10 @@
+[Unit]
+Description=Windy Dev read-only Development view
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/windydev/dashboard.py
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

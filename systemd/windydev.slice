@@ -1,0 +1,7 @@
+[Unit]
+Description=Aggregate resource limits for Windy development previews
+
+[Slice]
+MemoryHigh=1G
+MemoryMax=2G
+TasksMax=1024

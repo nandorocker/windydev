@@ -1,0 +1,6 @@
+[Unit]
+Description=Reconcile supervised Windy Dev previews
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/share/windydev/dev.py gc --quiet
