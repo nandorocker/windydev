@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Running multiple apps and branches on a remote Linux box? Windy Dev finds their dev servers and gives you one dashboard of private Tailscale previews.">
+  <meta name="description" content="Windy Dev discovers dev servers on remote Linux hosts and lists their private Tailscale preview links by project and Git branch.">
   <meta name="theme-color" content="#5B23FF">
   <link rel="canonical" href="https://windydev.nan.do/">
   <link rel="icon" href="wind.svg" type="image/svg+xml">
@@ -25,7 +25,7 @@
       <div class="hero wrap">
         <div class="intro">
           <h1><span>See Dev</span> <span class="glow">Run</span></h1>
-          <p>I’m on my laptop. My coding agents are on a Linux box in the closet, running two apps and a second copy of one on a feature branch. Three previews, three ports. Windy Dev gives me one dashboard where I can open each preview by project and branch.</p>
+          <p>Preview apps running on a remote Linux server. Windy Dev discovers supported dev servers and puts their private Tailscale links in one dashboard, labeled by project and Git branch.</p>
           <div class="actions"><a class="button" href="#install">Get started</a><a class="secondary" href="https://github.com/nandorocker/windydev">Read the source</a></div>
         </div>
         <figure class="sample" aria-labelledby="sample-label">
@@ -42,17 +42,17 @@
       </div>
     </div>
     <section class="work wrap reveal" aria-label="The remote preview workflow">
-      <div><span class="step">On the host</span><h2>Three ports to keep track of.</h2><p>I can reach the Linux box through T3. The apps are listening on localhost on that machine. To open them from my laptop, I’d have to forward each port and remember which one goes with which branch.</p></div>
-      <div><span class="step">On your laptop</span><h2>Pick the branch you want.</h2><p>Each agent can use its usual dev command. Windy Dev finds supported loopback servers as they start and adds a private Tailscale link to Development. I open the right row and see what changed.</p></div>
+      <div><span class="step">On the host</span><h2>Start your dev servers.</h2><p>You or your coding agents can run the usual dev commands with each server bound to localhost. Run different projects or Git worktrees on separate ports.</p></div>
+      <div><span class="step">On your tailnet</span><h2>Open a preview by branch.</h2><p>Open the Development dashboard from a device on your tailnet and choose the project and branch you want to test.</p></div>
     </section>
     <section class="work wrap reveal" aria-label="Technical details for agent workflows">
       <div>
-        <h2>Discovery runs on the host.</h2>
-        <p>About every five seconds, Windy Dev checks for supported HTTP dev servers bound to loopback and owned by the Linux user running the scanner. It publishes each through Tailscale Serve on the same port, looks up the Git branch when available, and removes its route after the server stops.</p>
+        <h2>Automatic discovery.</h2>
+        <p>The scanner checks about every five seconds for supported HTTP dev servers owned by your Linux user and bound to loopback. Tailscale Serve provides HTTPS on the same port. When a dev server stops, Windy Dev removes its route.</p>
       </div>
       <div>
         <h2>Keep a preview up after the agent exits.</h2>
-        <p>Use <code>windy-dev run</code> or <code>windy-dev auto</code> when your agent runner cleans up child processes. Each preview gets its own user systemd service with a time limit and CPU and memory caps. Use <code>windy-dev logs</code> to investigate and <code>windy-dev stop</code> when you’re done.</p>
+        <p>If your agent runner stops child processes when it exits, start the dev server with <code>windy-dev run</code> or <code>windy-dev auto</code>. Each supervised preview runs as a user systemd service with a time limit and CPU and memory caps. Use <code>windy-dev logs</code> to view output and <code>windy-dev stop</code> to end the session.</p>
       </div>
     </section>
     <section class="install wrap reveal" id="install" aria-labelledby="install-title">
@@ -62,7 +62,7 @@
 <span class="p" aria-hidden="true">$ </span>./install.sh</code></pre>
     </section>
   </main>
-  <footer class="wrap"><a href="https://nan.do">Made by Nando Rossi</a><a href="https://github.com/nandorocker/windydev/blob/main/LICENSE">MIT license</a></footer>
+  <footer class="wrap"><span>Originally built by <a href="https://nan.do">Nando Rossi</a> for his own development server.</span><a href="https://github.com/nandorocker/windydev/blob/main/LICENSE">MIT license</a></footer>
   <script>
   {
     const els = document.querySelectorAll('.reveal');

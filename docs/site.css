@@ -51,8 +51,9 @@ nav a:hover, footer a:hover { color: var(--violet); text-decoration: underline; 
 }
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2rem, 7vw, 5.75rem); padding: clamp(3.5rem, 9vw, 8rem) 0; }
 h1, h2, p { margin: 0; }
-h1 { font-size: clamp(3rem, 6.4vw, 6.25rem); line-height: 1; letter-spacing: -.035em; font-weight: 700; margin: 0 0 1.65rem; text-wrap: balance; }
-h1 > span { display: block; width: fit-content; }
+.intro { container-type: inline-size; }
+h1 { font-size: min(18cqi, clamp(3rem, 6.4vw, 6.25rem)); line-height: 1; letter-spacing: -.035em; font-weight: 700; margin: 0 0 1.65rem; white-space: nowrap; }
+h1 > span { display: inline-block; }
 h1 .glow {
   background: linear-gradient(95deg, var(--violet) 10%, var(--blue) 90%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
