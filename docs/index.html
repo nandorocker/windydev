@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Private, automatic dev previews for a headless Linux machine. Find every project and branch in one Development view.">
-  <meta name="theme-color" content="#f5f6ef">
+  <meta name="description" content="Running multiple apps and branches on a remote Linux box? Windy Dev finds their dev servers and gives you one dashboard of private Tailscale previews.">
+  <meta name="theme-color" content="#f5efe7">
   <link rel="canonical" href="https://windydev.nan.do/">
   <link rel="icon" href="wind.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
-  <title>Windy Dev — Every preview, one place</title>
+  <title>Windy Dev — Open your remote previews</title>
 </head>
 <body>
   <header class="masthead wrap">
@@ -18,8 +18,8 @@
   <main>
     <div class="hero wrap">
       <div class="intro">
-        <h1>Every preview,<br>one place.</h1>
-        <p>Your agents start dev servers on a remote Linux box. Windy Dev finds them, gives them private Tailscale links, and keeps the project and branch together in one dashboard.</p>
+        <h1>See what’s<br>running.</h1>
+        <p>I’m on my laptop. My coding agents are on a Linux box in the closet, running two apps and a second copy of one on a feature branch. Three previews, three ports. Windy Dev gives me one dashboard where I can open each preview by project and branch.</p>
         <div class="actions"><a class="button" href="#install">Get started</a><a class="secondary" href="https://github.com/nandorocker/windydev">Read the source</a></div>
       </div>
       <figure class="sample" aria-labelledby="sample-label">
@@ -31,15 +31,15 @@
           <div class="app"><i></i><div><b>field-guide</b><small>main</small></div><code>:3000</code></div>
           <div class="app"><i></i><div><b>orbit-notes</b><small>feature/quick-capture</small></div><code>:5174</code></div>
         </div>
-        <figcaption id="sample-label">An example Development list with two projects and a worktree.</figcaption>
+        <figcaption id="sample-label">Example previews for two projects and a feature branch.</figcaption>
       </figure>
     </div>
-    <section class="work wrap" aria-label="How it works">
-      <div><h2>Start your app as usual.</h2><p>Use your framework’s normal dev command on the Linux host and bind to loopback. The scanner finds supported servers as they come up.</p></div>
-      <div><h2>Open it from your laptop.</h2><p>Pick the project and branch from Development. Each link uses Tailscale Serve and follows your tailnet’s access rules.</p></div>
+    <section class="work wrap" aria-label="The remote preview workflow">
+      <div><h2>Three ports to keep track of.</h2><p>I can reach the Linux box through T3. The apps are listening on localhost on that machine. To open them from my laptop, I’d have to forward each port and remember which one goes with which branch.</p></div>
+      <div><h2>Pick the branch you want.</h2><p>Each agent can use its usual dev command. Windy Dev finds supported loopback servers as they start and adds a private Tailscale link to Development. I open the right row and see what changed.</p></div>
     </section>
     <section class="install wrap" id="install" aria-labelledby="install-title">
-      <div><h2 id="install-title">Get it running</h2><p>For Linux hosts with user systemd and Tailscale. The quick start covers setup, private access, and serving your first preview.</p><a href="https://github.com/nandorocker/windydev#quick-start">Read the quick start</a></div>
+      <div><h2 id="install-title">Get it running</h2><p>Install Windy Dev on the Linux machine that runs your apps. You’ll need user systemd and Tailscale. The quick start walks through opening Development from another device.</p><a href="https://github.com/nandorocker/windydev#quick-start">Read the quick start</a></div>
       <pre><code>git clone https://github.com/nandorocker/windydev.git
 cd windydev
 ./install.sh</code></pre>
