@@ -93,16 +93,16 @@ h1 .glow {
   border: 1px solid #4B4370;
   box-shadow: 0 24px 48px -24px rgba(54,47,79,.7), 0 0 0 1px rgba(91,35,255,.25);
 }
-.panel-head, .app { display: flex; align-items: center; gap: .75rem; padding: .8rem 0; }
+.panel-head, .app-row { display: flex; align-items: center; gap: .75rem; padding: .8rem 0; }
 .panel-head { justify-content: space-between; }
 .panel-head strong { font-size: 1.06rem; }
 .panel-head span {
   font: 600 .75rem/1 var(--mono); color: var(--night); background: var(--lime);
   padding: .32rem .55rem; border-radius: 99px;
 }
-.app { border-top: 1px solid rgba(255,255,255,.1); }
+.app-row { border-top: 1px solid rgba(255,255,255,.1); }
 .app i { width: .53rem; height: .53rem; border-radius: 50%; background: var(--lime); flex: 0 0 auto; box-shadow: 0 0 10px 1px rgba(228,255,48,.6); }
-.app div { flex: 1 1 0%; min-width: 0; }
+.app-row > div { flex: 1 1 0%; min-width: 0; }
 .app b { display: block; font-size: .95rem; color: #fff; }
 .app small { font: 500 .78rem/1.4 var(--mono); color: #A9A2C9; overflow-wrap: anywhere; }
 .app code {
@@ -151,7 +151,11 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4r
   80%  { transform: translateY(2px) scale(.98); }
   100% { transform: none; }
 }
-@keyframes row    { from { opacity: 0; transform: translateX(-14px); } }
+@keyframes expand-row { from { grid-template-rows: 0fr; } }
+@keyframes row {
+  from { opacity: 0; transform: translateY(-12px); }
+  55% { opacity: 1; background-color: rgba(124,196,255,.14); }
+}
 @keyframes pulse  {
   0%, 100% { box-shadow: 0 0 10px 1px rgba(228,255,48,.65); }
   50%      { box-shadow: 0 0 2px 0 rgba(228,255,48,.15); }
@@ -168,28 +172,26 @@ footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4r
   .intro p   { animation-delay: .45s; }
   .actions   { animation-delay: .6s; }
 
-  .panel { animation: panel .8s cubic-bezier(.2,.8,.2,1) .35s both; }
-  .app   { animation: row .5s cubic-bezier(.2,.8,.2,1) both; }
-  .app:nth-child(2) { animation-delay: .8s; }
-  .app:nth-child(3) { animation-delay: .9s; }
-  .app:nth-child(4) { animation-delay: 1s; }
-  .app i { animation: pulse 2.4s ease-in-out infinite; }
-  .app:nth-child(3) i { animation-delay: .8s; }
-  .app:nth-child(4) i { animation-delay: 1.6s; }
+  .sample-animated .panel { animation: panel .8s cubic-bezier(.2,.8,.2,1) .35s both; }
+  .sample-animated { --first-preview: 1.25s; --preview-interval: .8s; }
+  .app:nth-child(2), .commands code:nth-child(1), .paths i:nth-child(1) { --arrival: var(--first-preview); }
+  .app:nth-child(3), .commands code:nth-child(2), .paths i:nth-child(2) { --arrival: calc(var(--first-preview) + var(--preview-interval)); }
+  .app:nth-child(4), .commands code:nth-child(3), .paths i:nth-child(3) { --arrival: calc(var(--first-preview) + 2 * var(--preview-interval)); }
+  .sample-animated .app {
+    display: grid; grid-template-rows: 1fr;
+    animation: expand-row .42s cubic-bezier(.2,.8,.2,1) var(--arrival) both;
+  }
+  .sample-animated .app-clip { min-height: 0; overflow: hidden; }
+  .sample-animated .app-row { animation: row .6s ease-out var(--arrival) both; }
+  .sample-animated .app i { animation: pulse 2.4s ease-in-out var(--arrival) infinite; }
+  .sample-animated :is(.panel-head span, figcaption) { animation: fade .45s ease calc(var(--first-preview) + 2 * var(--preview-interval) + .42s) both; }
 
-  /* lines shoot up out of the box, then the commands launch from it */
-  .paths i { transform-origin: bottom; animation: grow .35s cubic-bezier(.4,0,.2,1) both; }
-  .paths i::after { animation: dot .25s ease-out both; animation-delay: inherit; }
-  .paths i:nth-child(1) { animation-delay: 1.05s; }
-  .paths i:nth-child(2) { animation-delay: 1.15s; }
-  .paths i:nth-child(3) { animation-delay: 1.25s; }
-  .commands code { animation: launch .7s cubic-bezier(.3,1.3,.5,1) backwards; }
-  .commands code:nth-child(1) { animation-delay: 1.25s; }
-  .commands code:nth-child(2) { animation-delay: 1.35s; }
-  .commands code:nth-child(3) { animation-delay: 1.45s; }
+  /* Each command and connector lead into its own row. */
+  .commands code { animation: launch .55s cubic-bezier(.3,1.3,.5,1) calc(var(--arrival) - .65s) backwards; }
+  .paths i { transform-origin: top; animation: grow .3s ease-out calc(var(--arrival) - .3s) both; }
+  .paths i::after { animation: dot .2s ease-out var(--arrival) both; }
   .commands code { transition: transform .2s, box-shadow .2s; }
   .commands code:hover { transform: translateY(-3px); box-shadow: 0 5px 0 #E4DCFF; }
-  figcaption { animation: fade .6s ease 1.6s both; }
 
   /* sections reveal on scroll (only when JS is running) */
   .js .reveal > * { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); }

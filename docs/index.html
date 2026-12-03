@@ -31,11 +31,13 @@
         <figure class="sample" aria-labelledby="sample-label">
           <div class="commands" aria-hidden="true"><code>pnpm dev</code><code>bun dev</code><code>npm run dev</code></div>
           <div class="paths" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="panel">
-            <div class="panel-head"><strong>Development</strong><span>3 running</span></div>
-            <div class="app"><i></i><div><b>orbit-notes</b><small>main</small></div><code>:5173</code></div>
-            <div class="app"><i></i><div><b>field-guide</b><small>main</small></div><code>:3000</code></div>
-            <div class="app"><i></i><div><b>orbit-notes</b><small>feature/quick-capture</small></div><code>:5174</code></div>
+          <div class="panel-stage">
+            <div class="panel">
+              <div class="panel-head"><strong>Development</strong><span>3 running</span></div>
+              <div class="app"><div class="app-clip"><div class="app-row"><i></i><div><b>orbit-notes</b><small>main</small></div><code>:5173</code></div></div></div>
+              <div class="app"><div class="app-clip"><div class="app-row"><i></i><div><b>field-guide</b><small>main</small></div><code>:3000</code></div></div></div>
+              <div class="app"><div class="app-clip"><div class="app-row"><i></i><div><b>orbit-notes</b><small>feature/quick-capture</small></div><code>:5174</code></div></div></div>
+            </div>
           </div>
           <figcaption id="sample-label">Example previews for two projects and a feature branch.</figcaption>
         </figure>
@@ -65,6 +67,25 @@
   <footer class="wrap"><span>Originally built by <a href="https://nan.do">Nando Rossi</a> for his own development server.</span><a href="https://github.com/nandorocker/windydev/blob/main/LICENSE">MIT license</a></footer>
   <script>
   {
+    const stage = document.querySelector('.panel-stage');
+    const panel = stage.querySelector('.panel');
+    const rows = [...panel.querySelectorAll('.panel-head, .app-row')];
+
+    if ('ResizeObserver' in window) {
+      const reservePanelHeight = () => {
+        const style = getComputedStyle(panel);
+        const frame = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
+          + parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+        const content = rows.reduce((height, row) => height + parseFloat(getComputedStyle(row).height), 0);
+        stage.style.minHeight = `${frame + content}px`;
+      };
+
+      reservePanelHeight();
+      const panelSize = new ResizeObserver(reservePanelHeight);
+      rows.forEach(row => panelSize.observe(row));
+      stage.closest('.sample').classList.add('sample-animated');
+    }
+
     const els = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js');
