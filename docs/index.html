@@ -38,6 +38,16 @@
       <div><h2>Three ports to keep track of.</h2><p>I can reach the Linux box through T3. The apps are listening on localhost on that machine. To open them from my laptop, I’d have to forward each port and remember which one goes with which branch.</p></div>
       <div><h2>Pick the branch you want.</h2><p>Each agent can use its usual dev command. Windy Dev finds supported loopback servers as they start and adds a private Tailscale link to Development. I open the right row and see what changed.</p></div>
     </section>
+    <section class="work wrap" aria-label="Technical details for agent workflows">
+      <div>
+        <h2>Discovery runs on the host.</h2>
+        <p>About every five seconds, Windy Dev checks for supported HTTP dev servers bound to loopback and owned by the Linux user running the scanner. It publishes each through Tailscale Serve on the same port, looks up the Git branch when available, and removes its route after the server stops.</p>
+      </div>
+      <div>
+        <h2>Keep a preview up after the agent exits.</h2>
+        <p>Use <code>windy-dev run</code> or <code>windy-dev auto</code> when your agent runner cleans up child processes. Each preview gets its own user systemd service with a time limit and CPU and memory caps. Use <code>windy-dev logs</code> to investigate and <code>windy-dev stop</code> when you’re done.</p>
+      </div>
+    </section>
     <section class="install wrap" id="install" aria-labelledby="install-title">
       <div><h2 id="install-title">Get it running</h2><p>Install Windy Dev on the Linux machine that runs your apps. You’ll need user systemd and Tailscale. The quick start walks through opening Development from another device.</p><a href="https://github.com/nandorocker/windydev#quick-start">Read the quick start</a></div>
       <pre><code>git clone https://github.com/nandorocker/windydev.git
