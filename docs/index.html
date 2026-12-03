@@ -1,44 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Running multiple apps and branches on a remote Linux box? Windy Dev finds their dev servers and gives you one dashboard of private Tailscale previews.">
-  <meta name="theme-color" content="#f3f7ec">
+  <meta name="theme-color" content="#5B23FF">
   <link rel="canonical" href="https://windydev.nan.do/">
   <link rel="icon" href="wind.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
   <title>See Dev Run · Windy Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
   <header class="masthead wrap">
-    <a class="wordmark" href="./"><img src="wind.svg" alt="" width="34" height="34">Windy Dev</a>
+    <a class="wordmark" href="./">
+      <img src="wind.svg" alt="" width="34" height="34">
+      Windy Dev</a>
     <nav aria-label="Main"><a href="#install">Install</a><a href="https://github.com/nandorocker/windydev">GitHub</a></nav>
   </header>
   <main>
-    <div class="hero wrap">
-      <div class="intro">
-        <h1>See Dev Run</h1>
-        <p>I’m on my laptop. My coding agents are on a Linux box in the closet, running two apps and a second copy of one on a feature branch. Three previews, three ports. Windy Dev gives me one dashboard where I can open each preview by project and branch.</p>
-        <div class="actions"><a class="button" href="#install">Get started</a><a class="secondary" href="https://github.com/nandorocker/windydev">Read the source</a></div>
-      </div>
-      <figure class="sample" aria-labelledby="sample-label">
-        <div class="commands" aria-hidden="true"><code>pnpm dev</code><code>bun dev</code><code>npm run dev</code></div>
-        <div class="paths" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="panel">
-          <div class="panel-head"><strong>Development</strong><span>3 running</span></div>
-          <div class="app"><i></i><div><b>orbit-notes</b><small>main</small></div><code>:5173</code></div>
-          <div class="app"><i></i><div><b>field-guide</b><small>main</small></div><code>:3000</code></div>
-          <div class="app"><i></i><div><b>orbit-notes</b><small>feature/quick-capture</small></div><code>:5174</code></div>
+    <div class="hero-bg">
+      <div class="hero wrap">
+        <div class="intro">
+          <h1><span>See Dev</span> <span class="glow">Run</span></h1>
+          <p>I’m on my laptop. My coding agents are on a Linux box in the closet, running two apps and a second copy of one on a feature branch. Three previews, three ports. Windy Dev gives me one dashboard where I can open each preview by project and branch.</p>
+          <div class="actions"><a class="button" href="#install">Get started</a><a class="secondary" href="https://github.com/nandorocker/windydev">Read the source</a></div>
         </div>
-        <figcaption id="sample-label">Example previews for two projects and a feature branch.</figcaption>
-      </figure>
+        <figure class="sample" aria-labelledby="sample-label">
+          <div class="commands" aria-hidden="true"><code>pnpm dev</code><code>bun dev</code><code>npm run dev</code></div>
+          <div class="paths" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="panel">
+            <div class="panel-head"><strong>Development</strong><span>3 running</span></div>
+            <div class="app"><i></i><div><b>orbit-notes</b><small>main</small></div><code>:5173</code></div>
+            <div class="app"><i></i><div><b>field-guide</b><small>main</small></div><code>:3000</code></div>
+            <div class="app"><i></i><div><b>orbit-notes</b><small>feature/quick-capture</small></div><code>:5174</code></div>
+          </div>
+          <figcaption id="sample-label">Example previews for two projects and a feature branch.</figcaption>
+        </figure>
+      </div>
     </div>
-    <section class="work wrap" aria-label="The remote preview workflow">
-      <div><h2>Three ports to keep track of.</h2><p>I can reach the Linux box through T3. The apps are listening on localhost on that machine. To open them from my laptop, I’d have to forward each port and remember which one goes with which branch.</p></div>
-      <div><h2>Pick the branch you want.</h2><p>Each agent can use its usual dev command. Windy Dev finds supported loopback servers as they start and adds a private Tailscale link to Development. I open the right row and see what changed.</p></div>
+    <section class="work wrap reveal" aria-label="The remote preview workflow">
+      <div><span class="step">On the host</span><h2>Three ports to keep track of.</h2><p>I can reach the Linux box through T3. The apps are listening on localhost on that machine. To open them from my laptop, I’d have to forward each port and remember which one goes with which branch.</p></div>
+      <div><span class="step">On your laptop</span><h2>Pick the branch you want.</h2><p>Each agent can use its usual dev command. Windy Dev finds supported loopback servers as they start and adds a private Tailscale link to Development. I open the right row and see what changed.</p></div>
     </section>
-    <section class="work wrap" aria-label="Technical details for agent workflows">
+    <section class="work wrap reveal" aria-label="Technical details for agent workflows">
       <div>
         <h2>Discovery runs on the host.</h2>
         <p>About every five seconds, Windy Dev checks for supported HTTP dev servers bound to loopback and owned by the Linux user running the scanner. It publishes each through Tailscale Serve on the same port, looks up the Git branch when available, and removes its route after the server stops.</p>
@@ -48,13 +55,25 @@
         <p>Use <code>windy-dev run</code> or <code>windy-dev auto</code> when your agent runner cleans up child processes. Each preview gets its own user systemd service with a time limit and CPU and memory caps. Use <code>windy-dev logs</code> to investigate and <code>windy-dev stop</code> when you’re done.</p>
       </div>
     </section>
-    <section class="install wrap" id="install" aria-labelledby="install-title">
+    <section class="install wrap reveal" id="install" aria-labelledby="install-title">
       <div><h2 id="install-title">Get it running</h2><p>Install Windy Dev on the Linux machine that runs your apps. You’ll need user systemd and Tailscale. The quick start walks through opening Development from another device.</p><a href="https://github.com/nandorocker/windydev#quick-start">Read the quick start</a></div>
-      <pre><code>git clone https://github.com/nandorocker/windydev.git
-cd windydev
-./install.sh</code></pre>
+      <pre><code><span class="p" aria-hidden="true">$ </span>git clone https://github.com/nandorocker/windydev.git
+<span class="p" aria-hidden="true">$ </span>cd windydev
+<span class="p" aria-hidden="true">$ </span>./install.sh</code></pre>
     </section>
   </main>
   <footer class="wrap"><a href="https://nan.do">Made by Nando Rossi</a><a href="https://github.com/nandorocker/windydev/blob/main/LICENSE">MIT license</a></footer>
+  <script>
+  {
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js');
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { threshold: .2 });
+      els.forEach((el) => io.observe(el));
+    }
+  }
+  </script>
 </body>
 </html>
